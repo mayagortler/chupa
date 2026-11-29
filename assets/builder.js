@@ -181,6 +181,9 @@
     cur = id; showWhy = false; openRow = null; focusHeading = true; lastFocus = null;
     if (!fromPop) { history.pushState({ step: id }, '', '#' + id); }
     render();
+    /* כניסה רכה של המסך החדש; הכיתה יורדת כדי שעדכונים בתוך המסך לא ינגנו אותה שוב */
+    root.classList.add('step-in');
+    setTimeout(function () { root.classList.remove('step-in'); }, 450);
   }
 
   window.addEventListener('popstate', function (ev) {

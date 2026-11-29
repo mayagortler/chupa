@@ -788,6 +788,15 @@ a.sample-media{display:block}
 .rv{transition:opacity .6s var(--ease),translate .6s var(--ease)}
 .rv-hide{opacity:0;translate:0 18px}
 
+/* מעבר רך בין עמודים, כניסה של מסך בבילדר (רק במעבר שלב, לא בכל לחיצה) והתקרבות עדינה לתמונות בעבודות */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s;animation-timing-function:var(--ease)}
+  .step-in > :not(.stepper):not(.bar-fixed){animation:mo-rise .35s var(--ease) both}
+  .sample-media img{transition:transform .6s var(--ease)}
+  @media (hover:hover) and (pointer:fine){.sample-media:hover img{transform:scale(1.03)}}
+}
+
 /* מצגות בעבודות: חצים להעברת שקפים */
 .deck{touch-action:pan-y}
 .deck:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset)}
